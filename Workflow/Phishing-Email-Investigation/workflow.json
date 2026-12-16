@@ -1,3 +1,4 @@
+
 {
   "name": "AI-Powered Phishing Email Investigation",
   "nodes": [
@@ -9,13 +10,10 @@
       },
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
-      "position": [
-        -672,
-        -80
-      ],
+      "position": [-672, -80],
       "id": "5732ef9b-1407-4f66-ad4e-3b7d6e350adf",
       "name": "Webhook",
-      "webhookId": "4b2c7064-b583-4a7c-b360-654e74d1448f"
+      "webhookId": "REDACTED_WEBHOOK_ID"
     },
     {
       "parameters": {
@@ -30,16 +28,13 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [
-        -288,
-        160
-      ],
+      "position": [-288, 160],
       "id": "354f66c7-fd5b-40bf-8a55-4fdc4067a490",
       "name": "HTTP Request",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "gpbxGmmyB9Aw0DyP",
-          "name": "Header Auth account"
+          "id": "REDACTED",
+          "name": "VirusTotal API Credential"
         }
       }
     },
@@ -49,10 +44,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        -416,
-        -64
-      ],
+      "position": [-416, -64],
       "id": "633198a8-d913-4c01-b4d0-f0ce396da876",
       "name": "Prepare Virustotal URL "
     },
@@ -62,10 +54,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        -544,
-        160
-      ],
+      "position": [-544, 160],
       "id": "1b6b5b67-bd88-47bd-af1e-71a0686f0267",
       "name": "Extract the Email Indicators"
     },
@@ -81,10 +70,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [
-        128,
-        64
-      ],
+      "position": [128, 64],
       "id": "eb2743f8-b513-415a-a898-0fe964090690",
       "name": "Ollama AI Phishing Analysis"
     },
@@ -96,10 +82,7 @@
       },
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
-      "position": [
-        -144,
-        -112
-      ],
+      "position": [-144, -112],
       "id": "538b5ea5-58a9-4bbd-a310-c33d44e858af",
       "name": "Merge"
     },
@@ -109,10 +92,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        -32,
-        128
-      ],
+      "position": [-32, 128],
       "id": "886b4b07-d74c-4ef0-b1ef-7eabe6c4c6ee",
       "name": "Prepare Ollama Analysis Data"
     },
@@ -124,10 +104,7 @@
       },
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
-      "position": [
-        288,
-        -112
-      ],
+      "position": [288, -112],
       "id": "90920096-efcd-4deb-97a8-7f34f58a9d58",
       "name": "Merge1"
     },
@@ -137,10 +114,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        368,
-        176
-      ],
+      "position": [368, 176],
       "id": "52303b55-1fd3-47d2-8cc9-758472106e1e",
       "name": "Combine AI and Original Alert Data"
     },
@@ -150,16 +124,13 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        512,
-        0
-      ],
+      "position": [512, 0],
       "id": "a3973205-0b21-47d7-b209-df7c4bb57d73",
       "name": "Generate Final SOC Report"
     },
     {
       "parameters": {
-        "sendTo": "jerrry191719@gmail.com",
+        "sendTo": "soc-analyst@example.com",
         "subject": "={{ 'SOC Phishing Alert | ' + $json.alert_details.subject + ' | ' + $json.final_status }}",
         "emailType": "text",
         "message": "={{\n'AI-POWERED PHISHING EMAIL INVESTIGATION\\n\\n' +\n'Alert Type: ' + $json.alert_details.alert_type + '\\n' +\n'Sender: ' + $json.alert_details.sender + '\\n' +\n'Recipient: ' + $json.alert_details.recipient + '\\n' +\n'Subject: ' + $json.alert_details.subject + '\\n\\n' +\n'FINAL STATUS: ' + $json.final_status + '\\n' +\n'VALIDATION: ' + $json.validation.status + '\\n\\n' +\n'AI INVESTIGATION:\\n' + $json.ai_investigation + '\\n\\n' +\n'VIRUSTOTAL FINDINGS:\\n' +\n'Malicious: ' + $json.virustotal_findings.stats.malicious + '\\n' +\n'Suspicious: ' + $json.virustotal_findings.stats.suspicious + '\\n' +\n'Harmless: ' + $json.virustotal_findings.stats.harmless + '\\n' +\n'Undetected: ' + $json.virustotal_findings.stats.undetected + '\\n\\n' +\n'VALIDATION WARNINGS:\\n' +\n($json.validation.warnings.join('\\n') || 'None') + '\\n\\n' +\n'Analyst review required: ' + $json.validation.analyst_review_required\n}}",
@@ -169,16 +140,13 @@
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
-      "position": [
-        720,
-        0
-      ],
+      "position": [720, 0],
       "id": "216d3ca4-6577-44fa-bc54-1cdfdff8aaff",
       "name": "Send a message",
-      "webhookId": "379903d5-ef6e-4964-9172-21589d472434",
+      "webhookId": "REDACTED_GMAIL_WEBHOOK_ID",
       "credentials": {
         "gmailOAuth2": {
-          "id": "Sw6DlVNMMlJrAkqB",
+          "id": "REDACTED",
           "name": "Gmail account"
         }
       }
@@ -312,11 +280,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "595f37a2-f848-4bf0-ae68-73abbaaa5bde",
+  "versionId": "REDACTED",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "fe2ddbe640e0ad1da9a7f30a4136ac5e00a11e06734fe41d4eef90949cc3f742"
+    "instanceId": "REDACTED"
   },
-  "id": "bp6gS4ATDi9N6fCX",
+  "id": "REDACTED",
   "tags": []
 }
